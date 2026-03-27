@@ -1,0 +1,68 @@
+/* ===================================
+   PRODUCT.CSS - Product Table Styles
+   =================================== */
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.data-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+}
+
+.row {
+    display: flex;
+    padding: var(--space-4);
+    background-color: var(--color-bg);
+}
+
+.row:nth-child(even) {
+    background-color: var(--color-surface);
+}
+
+.row.header {
+    background-color: var(--color-surface);
+    font-weight: 500;
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.025em;
+    color: var(--color-muted);
+}
+
+.cell {
+    flex: 1;
+    padding: 0 var(--space-3);
+}
+
+.cell:first-child {
+    padding-left: var(--space-3);
+}
+
+.cell:last-child {
+    padding-right: var(--space-3);
+}
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+    .row {
+        flex-direction: column;
+        gap: var(--space-2);
+    }
+
+    .row.header {
+        display: none;
+    }
+
+    .cell {
+        padding: 0;
+    }
+
+    .cell::before {
+        content: attr(data-label) ": ";
+        font-weight: 500;
+        color: var(--color-muted);
+    }
+}
